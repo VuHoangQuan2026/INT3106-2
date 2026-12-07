@@ -1,0 +1,15 @@
+MODULE main
+VAR
+    state : {idle, wait, grant, timeout};
+
+ASSIGN
+    init(state) := idle;
+    next(state) := case
+        state = idle : {idle, wait};
+        state = wait : {grant, timeout};
+        state = grant : idle;
+        state = timeout: idle;
+    esac;
+
+LTLSPEC G ((state = wait) -> F (state = grant))
+LTLSPEC G ((state = wait) -> F (state = grant | state = timeout))
